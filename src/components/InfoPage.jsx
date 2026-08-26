@@ -1,9 +1,167 @@
-import { useEffect } from 'react';
-import { landingPage } from '../data/dashboardContent';
+import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { landingPage, beforeYouBegin, stateLawExamples } from '../data/dashboardContent';
 import { getInfoPage } from '../data/infoPages';
 import BenefitsBoard from './BenefitsBoard';
 import GlossaryText from './GlossaryText';
+import { TimelineDiagram, FeedbackLoopDiagram } from './ReviewDiagrams';
+import { IconClose } from './Icons';
 import styles from './InfoPage.module.css';
+import boxStyles from './BeforeYouBegin.module.css';
+
+const DIAGRAMS = {
+  timeline: TimelineDiagram,
+  feedback: FeedbackLoopDiagram,
+};
+
+function StateModal({ example, onClose }) {
+  useEffect(() => {
+    const onKey = (e) => e.key === 'Escape' && onClose();
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  return createPortal(
+    <div className={boxStyles.overlay} role="presentation" onClick={onClose}>
+      <div
+        className={boxStyles.modal}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="state-modal-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button type="button" className={boxStyles.modalClose} onClick={onClose} aria-label="Close">
+          <IconClose />
+        </button>
+        <p className={boxStyles.modalKicker}>State requirement</p>
+        <h3 className={boxStyles.modalTitle} id="state-modal-title">{example.state}</h3>
+        <p className={boxStyles.modalBody}><GlossaryText>{example.body}</GlossaryText></p>
+        <div className={boxStyles.modalTradeoff}>
+          <span>What to watch for</span>
+          <p><GlossaryText>{example.tradeoff}</GlossaryText></p>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  );
+}
+
+function LegalRequirementsContent() {
+  const box = beforeYouBegin.boxes.find((b) => b.id === 'legal-requirements');
+  const [openState, setOpenState] = useState(null);
+  const active = stateLawExamples.find((s) => s.id === openState);
+
+  return (
+    <div className={styles.proseStack} style={{ '--box-color': box.color, '--box-tint': box.tint }}>
+      {box.body.map((paragraph) => (
+        <p key={paragraph} className={styles.leadParagraph}><GlossaryText>{paragraph}</GlossaryText></p>
+      ))}
+
+      <div className={boxStyles.subBlock}>
+        <p className={boxStyles.subHeading}>{box.examplesHeading}</p>
+        <p className={boxStyles.subNote}>{box.examplesNote}</p>
+        <div className={boxStyles.stateGrid}>
+          {stateLawExamples.map((example) => (
+            <button
+              key={example.id}
+              type="button"
+              className={boxStyles.stateChip}
+              onClick={() => setOpenState(example.id)}
+              aria-haspopup="dialog"
+            >
+              <span className={boxStyles.stateName}>{example.state}</span>
+              <span className={boxStyles.stateSummary}>{example.summary}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className={boxStyles.subBlock}>
+        <p className={boxStyles.subHeading}>{box.fallback.heading}</p>
+        <p className={boxStyles.subNote}>{box.fallback.intro}</p>
+        <ul className={boxStyles.bulletList}>
+          {box.fallback.items.map((item) => (
+            <li key={item}><GlossaryText>{item}</GlossaryText></li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={boxStyles.twoUp}>
+        <div className={boxStyles.subBlock}>
+          <p className={boxStyles.subHeading}>{box.research.heading}</p>
+          <ul className={boxStyles.bulletList}>
+            {box.research.items.map((item) => (
+              <li key={item}><GlossaryText>{item}</GlossaryText></li>
+            ))}
+          </ul>
+        </div>
+        <div className={boxStyles.subBlock}>
+          <p className={boxStyles.subHeading}>{box.outreach.heading}</p>
+          <p className={boxStyles.subNote}>{box.outreach.intro}</p>
+          <ul className={boxStyles.bulletList}>
+            {box.outreach.items.map((item) => (
+              <li key={item}><GlossaryText>{item}</GlossaryText></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div className={boxStyles.checklistBlock}>
+        <p className={boxStyles.checklistHeading}>{box.checklist.heading}</p>
+        <ul className={boxStyles.checklistItems}>
+          {box.checklist.items.map((item) => (
+            <li key={item}>
+              <span className={boxStyles.checkBoxMark} aria-hidden="true" />
+              <GlossaryText>{item}</GlossaryText>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {active && <StateModal example={active} onClose={() => setOpenState(null)} />}
+    </div>
+  );
+}
+
+function EnvironmentalReviewContent() {
+  const box = beforeYouBegin.boxes.find((b) => b.id === 'environmental-review');
+
+  return (
+    <div className={styles.proseStack} style={{ '--box-color': box.color, '--box-tint': box.tint }}>
+      {box.body.map((paragraph) => (
+        <p key={paragraph} className={styles.leadParagraph}><GlossaryText>{paragraph}</GlossaryText></p>
+      ))}
+
+      <div className={boxStyles.subBlock}>
+        <p className={boxStyles.subHeading}>{box.keyPointsHeading}</p>
+        <ul className={boxStyles.keyPoints}>
+          {box.keyPoints.map((point) => (
+            <li key={point.title}>
+              <strong><GlossaryText>{point.title}</GlossaryText></strong>
+              <span><GlossaryText>{point.detail}</GlossaryText></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {box.diagrams.map((diagram) => {
+        const Diagram = DIAGRAMS[diagram.id];
+        if (!Diagram) return null;
+        return (
+          <figure key={diagram.id} className={boxStyles.figure}>
+            <figcaption className={boxStyles.figureTitle}>{diagram.title}</figcaption>
+            <div className={boxStyles.figureCanvas}>
+              <Diagram />
+            </div>
+            <figcaption className={boxStyles.figureCaption}>
+              <GlossaryText>{diagram.caption}</GlossaryText>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  );
+}
 
 function DefinitionContent() {
   return (
@@ -120,6 +278,10 @@ function PageContent({ pageId, onGoToSteps }) {
       return <AudienceContent />;
     case 'how-to':
       return <HowToContent onGoToSteps={onGoToSteps} />;
+    case 'legal-requirements':
+      return <LegalRequirementsContent />;
+    case 'environmental-review':
+      return <EnvironmentalReviewContent />;
     default:
       return null;
   }
@@ -140,7 +302,7 @@ export default function InfoPage({ pageId, onBack, onGlossaryOpen, onGoToSteps, 
         <button type="button" className={styles.brand} onClick={onBack}>
           <span className={styles.brandMark}>CBA</span>
           <span>
-            <strong>CBA Dashboard</strong>
+            <strong>CBA Toolkit</strong>
             <small>MIT Renewable Energy Clinic</small>
           </span>
         </button>
@@ -159,7 +321,7 @@ export default function InfoPage({ pageId, onBack, onGlossaryOpen, onGoToSteps, 
           <div className={styles.titleRow}>
             <span className={styles.pageNumber}>{page.number}</span>
             <div>
-              <p className={styles.eyebrow}>Dashboard orientation</p>
+              <p className={styles.eyebrow}>Toolkit orientation</p>
               <h1><GlossaryText>{page.title}</GlossaryText></h1>
               <p className={styles.pageSummary}><GlossaryText>{page.summary}</GlossaryText></p>
             </div>
@@ -173,7 +335,7 @@ export default function InfoPage({ pageId, onBack, onGlossaryOpen, onGoToSteps, 
 
       <footer className={styles.pageFooter}>
         <div>
-          <p>Continue exploring the dashboard</p>
+          <p>Continue exploring the toolkit</p>
           <span>Return to the overview or move into the working six-step process.</span>
         </div>
         <div className={styles.footerActions}>

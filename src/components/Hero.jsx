@@ -4,13 +4,7 @@ import { IconArrowDown } from './Icons';
 import GlossaryText from './GlossaryText';
 import styles from './Hero.module.css';
 
-const ROLES = [
-  { id: 'community', label: 'Community / EJ Advocate' },
-  { id: 'municipal', label: 'Municipal Official' },
-  { id: 'developer', label: 'Developer' },
-];
-
-export default function Hero({ role, onRoleChange, onGlossaryOpen, onOpenInfoPage }) {
+export default function Hero({ onGlossaryOpen, onOpenInfoPage }) {
   const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
@@ -19,7 +13,7 @@ export default function Hero({ role, onRoleChange, onGlossaryOpen, onOpenInfoPag
         <button className={styles.navBrand} type="button" onClick={() => scrollTo('home')}>
           <span className={styles.navMark}>CBA</span>
           <span className={styles.navBrandText}>
-            <span className={styles.navLogo}>CBA Dashboard</span>
+            <span className={styles.navLogo}>CBA Toolkit</span>
             <span className={styles.navLogoSub}>MIT Renewable Energy Clinic</span>
           </span>
         </button>
@@ -37,7 +31,7 @@ export default function Hero({ role, onRoleChange, onGlossaryOpen, onOpenInfoPag
             <span className={styles.heroKicker}>MIT Renewable Energy Clinic · Community development toolkit</span>
             <h1 className={styles.heroTitle} id="page-title">
               <GlossaryText>Community Benefits Agreement</GlossaryText><br />
-              Dashboard
+              Toolkit
             </h1>
             <p className={styles.heroTagline}>{landingPage.tagline}</p>
             <p className={styles.heroSubtitle}>
@@ -89,10 +83,10 @@ export default function Hero({ role, onRoleChange, onGlossaryOpen, onOpenInfoPag
       <div className={styles.content}>
         <section className={styles.directory} id="overview-topics" aria-labelledby="directory-heading">
           <div className={styles.sectionIntro}>
-            <p className={styles.sectionLabel}>Dashboard orientation</p>
+            <p className={styles.sectionLabel}>Toolkit orientation</p>
             <h2 className={styles.sectionHeading} id="directory-heading">Start with the question you need answered</h2>
             <p className={styles.sectionDescription}>
-              Each topic opens a focused page, so you can understand the fundamentals without searching through the full dashboard.
+              Each topic opens a focused page, so you can understand the fundamentals without searching through the full toolkit.
             </p>
           </div>
 
@@ -115,39 +109,15 @@ export default function Hero({ role, onRoleChange, onGlossaryOpen, onOpenInfoPag
               </button>
             ))}
           </div>
-        </section>
 
-        <section className={styles.workSetup} aria-labelledby="role-heading">
-          <div className={styles.roleIntro}>
-            <p className={styles.sectionLabel}>Configure your workflow</p>
-            <h2 className={styles.sectionHeading}>Set the dashboard to your role</h2>
-            <p className={styles.sectionDescription}>
-              Your selection changes the suggested checklist inside every step while keeping the shared guidance and resources visible.
-            </p>
+          <div className={styles.directoryFooter}>
             <p className={styles.glossaryNote}>
               Blue terms such as <GlossaryText>Community Benefits Agreement</GlossaryText> open a definition when selected.
             </p>
-          </div>
-
-          <aside className={styles.roleBlock} aria-labelledby="role-heading">
-            <p className={styles.roleLabel}>Personalize your checklist</p>
-            <h2 className={styles.roleHeading} id="role-heading">Select your role</h2>
-            <div className={styles.roleToggle} aria-label="Dashboard role">
-              {ROLES.map((roleOption) => (
-                <button
-                  key={roleOption.id}
-                  className={role === roleOption.id ? styles.roleActive : styles.roleBtn}
-                  onClick={() => onRoleChange(roleOption.id)}
-                  aria-pressed={role === roleOption.id}
-                >
-                  {roleOption.label}
-                </button>
-              ))}
-            </div>
-            <button className={styles.roleStart} onClick={() => scrollTo('steps')}>
+            <button className={styles.directoryStart} onClick={() => scrollTo('steps')}>
               Start with Step 1: Prepare <span aria-hidden="true">→</span>
             </button>
-          </aside>
+          </div>
         </section>
       </div>
     </header>

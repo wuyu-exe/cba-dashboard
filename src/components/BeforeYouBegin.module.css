@@ -32,6 +32,53 @@
 
 .boxStack { display: flex; flex-direction: column; gap: 22px; }
 
+/* ---- Gateway cards (click through to a full topic page) ---- */
+.cardRow { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+.lawCard {
+  min-height: 230px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid color-mix(in srgb, var(--box-color) 34%, var(--border));
+  border-radius: 17px;
+  background: var(--white);
+  color: var(--ink);
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s, box-shadow .18s, border-color .18s;
+}
+
+.lawCard:hover {
+  transform: translateY(-4px);
+  border-color: var(--box-color);
+  box-shadow: 0 15px 34px color-mix(in srgb, var(--box-color) 18%, transparent);
+}
+
+.lawCardTopline {
+  margin: -22px -22px 20px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 16px 16px 0 0;
+  background: var(--box-tint);
+  color: var(--box-color);
+  font-family: var(--font-utility);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.lawCardTitle { color: var(--ink); font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.28; }
+.lawCardSummary { flex: 1; margin-top: 10px; color: var(--slate); font-size: 13px; line-height: 1.62; }
+.lawCardAction { margin-top: 18px; display: inline-flex; align-items: center; gap: 7px; color: var(--box-color); font-size: 11px; font-weight: 800; }
+
+@media (max-width: 780px) {
+  .cardRow { grid-template-columns: 1fr; }
+}
+
 .box {
   padding: 30px 32px 32px;
   border: 1px solid color-mix(in srgb, var(--box-color) 32%, var(--border));

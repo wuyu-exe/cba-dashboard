@@ -198,24 +198,37 @@
 .cardSummary { flex: 1; margin-top: 9px; color: var(--slate); font-size: 12.5px; line-height: 1.62; }
 .cardAction { margin-top: 18px; display: inline-flex; align-items: center; gap: 7px; color: var(--card-color); font-size: 11px; font-weight: 800; }
 
-.workSetup { padding: 48px 0 64px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(320px, .8fr); gap: 20px; border-top: 1px solid var(--border); }
-.roleIntro { padding: 32px; border: 1px solid var(--border); border-radius: 17px; background: var(--white); }
-.glossaryNote { margin-top: 23px; padding-top: 18px; border-top: 1px solid var(--border-light); color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+.directoryFooter {
+  margin-top: 28px;
+  padding-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+}
 
-.roleBlock { padding: 28px; border-radius: 17px; background: var(--ink); color: rgba(255, 255, 255, .78); }
-.roleLabel { margin-bottom: 8px; color: #E3B68D; font-family: var(--font-utility); font-size: 9px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.roleHeading { color: #fff; font-family: var(--font-display); font-size: 27px; }
-.roleToggle { margin-top: 20px; display: flex; flex-direction: column; gap: 7px; }
-.roleBtn,
-.roleActive { width: 100%; padding: 10px 12px; border: 1px solid rgba(255, 255, 255, .15); border-radius: 9px; color: rgba(255, 255, 255, .68); font-size: 12.5px; font-weight: 700; text-align: left; }
-.roleBtn:hover { border-color: rgba(255, 255, 255, .32); color: #fff; }
-.roleActive { border-color: var(--terra); background: var(--terra); color: #fff; }
-.roleStart { margin-top: 18px; display: inline-flex; align-items: center; gap: 8px; color: #F1CC78; font-size: 12px; font-weight: 800; }
-.roleStart:hover { color: #fff; }
+.glossaryNote { max-width: 520px; color: var(--muted); font-size: 12.5px; line-height: 1.6; }
+
+.directoryStart {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 11px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  transition: transform .16s, background .16s;
+}
+
+.directoryStart:hover { background: var(--terra); transform: translateY(-2px); }
 
 @media (max-width: 900px) {
   .heroNote { display: none; }
-  .workSetup { grid-template-columns: 1fr; }
   .missionInner { grid-template-columns: 1fr; gap: 22px; }
 }
 
@@ -236,7 +249,7 @@
   .wideCard,
   .overviewCard:nth-last-child(-n + 2) { grid-column: span 1; }
   .overviewCard { min-height: 220px; }
-  .workSetup { padding: 40px 0 52px; }
+  .directoryFooter { padding-top: 18px; }
 }
 
 @media (max-width: 480px) {
@@ -245,8 +258,8 @@
   .btnSecondary { width: 100%; }
   .cardGrid { grid-template-columns: 1fr; }
   .overviewCard { min-height: 0; }
-  .roleIntro,
-  .roleBlock { padding: 23px; }
+  .directoryFooter { flex-direction: column; align-items: flex-start; }
+  .directoryStart { width: 100%; justify-content: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

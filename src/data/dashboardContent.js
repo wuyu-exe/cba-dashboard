@@ -7,7 +7,7 @@
 // ---------- LANDING PAGE ----------
 
 export const landingPage = {
-  title: "Community Benefits Agreement Dashboard",
+  title: "Community Benefits Agreement Toolkit",
   tagline: "Ensuring Shared Benefits, Not Burdens",
   subtitle:
     "A step-by-step toolkit to help communities, municipalities, and developers negotiate, draft, and enforce Community Benefits Agreements.",
@@ -25,7 +25,7 @@ export const landingPage = {
     principles: [
       "It is not selfishness (NIMBY) that motivates community concerns — it is a desire to be treated fairly.",
       "Projects should be judged not just on meeting minimally acceptable environmental standards, but on maximizing community benefits wherever possible.",
-      "This dashboard is more than a technical manual. It stands for the principle that those who bear a project's burdens should share in its gains.",
+      "This toolkit is more than a technical manual. It stands for the principle that those who bear a project's burdens should share in its gains.",
     ],
   },
 
@@ -302,8 +302,8 @@ Unlike informal promises or goodwill gestures, CBAs are enforceable legal docume
   },
 
   whoThisIsFor: {
-    heading: "Who This Dashboard Is For",
-    body: "This dashboard is designed for community organizers, environmental justice advocates, municipal officials and staff, and local government boards navigating development projects in their communities.",
+    heading: "Who This Toolkit Is For",
+    body: "This toolkit is designed for community organizers, environmental justice advocates, municipal officials and staff, and local government boards navigating development projects in their communities.",
     primary: [
       {
         role: "Community Organizers & EJ Advocates",
@@ -329,12 +329,11 @@ Unlike informal promises or goodwill gestures, CBAs are enforceable legal docume
   },
 
   howToUse: {
-    heading: "How to Use This Dashboard",
+    heading: "How to Use This Toolkit",
     body: "Start with the state and local legal requirements that apply to your project, then use the dropdown step modules below to navigate the six phases of a CBA — from initial preparation through enforcement. Each step includes guidance, a suggested checklist, and links to real templates you can open and use directly. Scroll down to the Resource Library to browse all templates, external resources, and case studies in one place.",
     steps: [
       "Begin with 'Before you begin' — confirm what your state, county, and municipality already require",
       "Find out where the environmental review process stands, since it runs on its own fixed schedule",
-      "Select your role above to filter checklist items relevant to you",
       "Open each accordion step in order — only one step is open at a time",
       "Check off action items as you complete them",
       "Click 'Open Template' to view and use any worksheet or form",
@@ -410,7 +409,7 @@ export const beforeYouBegin = {
   label: "Before you begin",
   heading: "Start with the law, not the template",
   intro:
-    "Two things are already in motion before any CBA conversation starts: what your state and local government require of the developer, and the environmental review clock. Both shape what you can negotiate. Work through these before filling out any template in this dashboard.",
+    "Two things are already in motion before any CBA conversation starts: what your state and local government require of the developer, and the environmental review clock. Both shape what you can negotiate. Work through these before filling out any template in this toolkit.",
   boxes: [
     {
       id: "legal-requirements",
@@ -611,7 +610,7 @@ export const steps = [
               "Philanthropic and community foundation grants",
               "Developer contributions administered through a neutral community foundation or non-profit, so funds are paid out independently",
             ],
-            caveat: "Cost ranges cited anywhere in this dashboard are illustrations drawn from comparable projects, not promises or quotes.",
+            caveat: "Cost ranges cited anywhere in this toolkit are illustrations drawn from comparable projects, not promises or quotes.",
             links: [
               {
                 label: "Massachusetts Intervenor Support Grant Program",
@@ -2216,7 +2215,7 @@ export const resources = [
   { id: "rl-e11", type: "external", title: "Common Challenges in Negotiating CBAs", organization: "Research Compilation", topic: "Negotiation", description: "Synthesis of common challenges and how practitioners have addressed them.", url: "#" },
   { id: "rl-e12", type: "external", title: "Delivering Community Benefits Through Economic Development", organization: "Economic Research", topic: "Implementation", description: "Research on how community benefits are delivered through economic development projects.", url: "#" },
   { id: "rl-e13", type: "external", title: "Community Benefits: Practical Tools for Proactive Development", organization: "Practitioner Guide", topic: "Best Practices", description: "Practical toolkit for developers seeking to proactively engage with community benefit processes.", url: "#" },
-  { id: "rl-e14", type: "external", title: "Community Benefits Timeline", organization: "Dashboard Reference", topic: "Process Guidance", description: "A visual timeline tool for planning and tracking the CBA negotiation process.", url: "#" },
+  { id: "rl-e14", type: "external", title: "Community Benefits Timeline", organization: "Toolkit Reference", topic: "Process Guidance", description: "A visual timeline tool for planning and tracking the CBA negotiation process.", url: "#" },
   { id: "rl-e15", type: "external", title: "DOE Community Benefits Guide", organization: "U.S. Department of Energy", topic: "Federal Policy", description: "DOE guidance on community benefit plans for federally funded energy projects.", url: "https://www.energy.gov/topics/community-benefit-plans" },
 
   // Databases of existing agreements and frameworks (Comment #8)

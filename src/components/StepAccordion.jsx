@@ -9,7 +9,7 @@ const ROLE_LABELS = {
   developer: 'Developer',
 };
 
-export default function StepAccordion({ step, role, isOpen, onToggle, onOpenTemplate }) {
+export default function StepAccordion({ step, isOpen, onToggle, onOpenTemplate }) {
   const [checkedItems, setCheckedItems] = useState({});
   const [expandedGuidance, setExpandedGuidance] = useState(null);
 
@@ -166,38 +166,42 @@ export default function StepAccordion({ step, role, isOpen, onToggle, onOpenTemp
                       </button>
                     )}
 
-                    {g.checklist?.[role] && (
+                    {g.checklist && (
                       <div className={styles.checklistSection}>
                         <div className={styles.checklistHeader}>
-                          <span className={styles.checklistRoleTag} style={{ background: step.color }}>
-                            {ROLE_LABELS[role]}
-                          </span>
                           <span className={styles.checklistLabel}>Suggested Checklist</span>
                         </div>
-                        <ul className={styles.checklist}>
-                          {g.checklist[role].map((item, ci) => {
-                            const key = `${gi}-${ci}`;
-                            const textId = `check-${step.id}-${gi}-${ci}`;
-                            return (
-                              <li key={item} className={styles.checkItem}>
-                                <input
-                                  type="checkbox"
-                                  id={key}
-                                  checked={!!checkedItems[key]}
-                                  onChange={() => toggleCheck(key)}
-                                  className={styles.checkbox}
-                                  aria-labelledby={textId}
-                                />
-                                <div
-                                  id={textId}
-                                  className={checkedItems[key] ? styles.checkedLabel : styles.checkLabel}
-                                >
-                                  <GlossaryText>{item}</GlossaryText>
-                                </div>
-                              </li>
-                            );
-                          })}
-                        </ul>
+                        {Object.keys(ROLE_LABELS).filter((r) => g.checklist[r]?.length).map((r) => (
+                          <div key={r} className={styles.checklistGroup}>
+                            <span className={styles.checklistRoleTag} style={{ background: step.color }}>
+                              {ROLE_LABELS[r]}
+                            </span>
+                            <ul className={styles.checklist}>
+                              {g.checklist[r].map((item, ci) => {
+                                const key = `${gi}-${r}-${ci}`;
+                                const textId = `check-${step.id}-${gi}-${r}-${ci}`;
+                                return (
+                                  <li key={item} className={styles.checkItem}>
+                                    <input
+                                      type="checkbox"
+                                      id={key}
+                                      checked={!!checkedItems[key]}
+                                      onChange={() => toggleCheck(key)}
+                                      className={styles.checkbox}
+                                      aria-labelledby={textId}
+                                    />
+                                    <div
+                                      id={textId}
+                                      className={checkedItems[key] ? styles.checkedLabel : styles.checkLabel}
+                                    >
+                                      <GlossaryText>{item}</GlossaryText>
+                                    </div>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        ))}
                       </div>
                     )}
                   </div>

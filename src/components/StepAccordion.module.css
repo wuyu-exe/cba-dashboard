@@ -289,7 +289,12 @@
 
 .checklistHeader { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
 
+.checklistGroup { margin-bottom: 16px; }
+.checklistGroup:last-child { margin-bottom: 0; }
+
 .checklistRoleTag {
+  display: inline-block;
+  margin-bottom: 9px;
   padding: 3px 9px;
   border-radius: 8px;
   color: #fff;

@@ -20,6 +20,48 @@
   margin-bottom: 20px;
 }
 
+.headerActions { display: flex; align-items: flex-start; gap: 10px; flex-shrink: 0; }
+
+.downloadBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid var(--terra);
+  border-radius: 9px;
+  background: var(--terra);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  transition: transform .15s, background .15s;
+}
+
+.downloadBtn:hover { background: var(--terra-dark); transform: translateY(-1px); }
+
+/* ---- Print / "Download PDF" support ---- */
+@media print {
+  body * { visibility: hidden; }
+  .printArea, .printArea * { visibility: visible; }
+  .printArea,
+  .printArea > * {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  .printArea {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+  }
+  .noPrint { display: none !important; }
+}
+
 .section {
   margin-bottom: 24px;
   padding-bottom: 24px;

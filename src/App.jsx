@@ -2,6 +2,7 @@ import { useState } from 'react';
 import Hero from './components/Hero';
 import BeforeYouBegin from './components/BeforeYouBegin';
 import StepAccordion from './components/StepAccordion';
+import WorkInPractice from './components/WorkInPractice';
 import ResourceLibrary from './components/ResourceLibrary';
 import Footer from './components/Footer';
 import GlossaryModal from './components/GlossaryModal';
@@ -12,7 +13,6 @@ import { steps } from './data/dashboardContent';
 import styles from './App.module.css';
 
 export default function App() {
-  const [role, setRole] = useState('community');
   const [glossaryOpen, setGlossaryOpen] = useState(false);
   const [activeTemplate, setActiveTemplate] = useState(null);
   const [openStep, setOpenStep] = useState(null);
@@ -23,7 +23,7 @@ export default function App() {
     window.scrollTo(0, 0);
   };
 
-  const returnToDashboard = () => {
+  const returnToHome = () => {
     setActiveInfoPage(null);
     window.scrollTo(0, 0);
   };
@@ -42,7 +42,7 @@ export default function App() {
       {activeInfoPage ? (
         <InfoPage
           pageId={activeInfoPage}
-          onBack={returnToDashboard}
+          onBack={returnToHome}
           onGlossaryOpen={() => setGlossaryOpen(true)}
           onGoToSteps={() => returnToSection('steps')}
           onGoToResources={() => returnToSection('resources')}
@@ -50,13 +50,11 @@ export default function App() {
       ) : (
         <>
           <Hero
-            role={role}
-            onRoleChange={setRole}
             onGlossaryOpen={() => setGlossaryOpen(true)}
             onOpenInfoPage={openInfoPage}
           />
 
-          <BeforeYouBegin />
+          <BeforeYouBegin onOpenInfoPage={openInfoPage} />
 
           <section className={styles.stepsSection} id="steps">
             <div className={styles.container}>
@@ -88,7 +86,6 @@ export default function App() {
                   <StepAccordion
                     key={step.id}
                     step={step}
-                    role={role}
                     isOpen={openStep === step.id}
                     onToggle={() => setOpenStep(openStep === step.id ? null : step.id)}
                     onOpenTemplate={setActiveTemplate}
@@ -97,6 +94,8 @@ export default function App() {
               </div>
             </div>
           </section>
+
+          <WorkInPractice />
 
           <ResourceLibrary onOpenTemplate={setActiveTemplate} />
 

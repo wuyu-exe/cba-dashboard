@@ -15,13 +15,17 @@ export function TimelineDiagram() {
     'Decision',
   ];
 
-  // x positions for the five shared milestone columns
+  // Five milestone columns span x=60..620, leaving a clear lane
+  // (x=680..940) for the convergence box so it never overlaps the
+  // "Decision" label.
   const colStart = 60;
-  const colWidth = 152;
+  const colWidth = 112;
+  const trackEnd = 620;
+  const dividers = [1, 2, 3, 4].map((i) => colStart + i * colWidth);
 
   return (
     <svg
-      viewBox="0 0 900 400"
+      viewBox="0 0 940 400"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
       aria-labelledby="timeline-diagram-title timeline-diagram-desc"
@@ -45,21 +49,21 @@ export function TimelineDiagram() {
         review (EIA/EIS)
       </text>
 
-      <line x1="132" y1="56" x2="700" y2="56" stroke={ENV} strokeWidth="2" />
-      {[212, 364, 516, 668].map((x) => (
+      <line x1="132" y1="56" x2={trackEnd} y2="56" stroke={ENV} strokeWidth="2" />
+      {dividers.map((x) => (
         <line key={x} x1={x} y1="46" x2={x} y2="66" stroke={ENV} strokeWidth="2" />
       ))}
 
-      <text x="150" y="42" fill={ENV} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em">
+      <text x="172" y="42" fill={ENV} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em" textAnchor="middle">
         SCREENING &amp; ASSESSMENTS
       </text>
-      <text x="382" y="42" fill={ENV} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em">
+      <text x="452" y="42" fill={ENV} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em" textAnchor="middle">
         SCOPING · DRAFT REVIEW · FINAL EIS
       </text>
 
       {/* curve down to the consolidated permit box */}
-      <path d="M 700 56 Q 800 56 800 130" fill="none" stroke={ENV} strokeWidth="2" />
-      <path d="M 796 124 L 800 134 L 804 124 Z" fill={ENV} />
+      <path d="M 620 56 Q 700 56 700 130" fill="none" stroke={ENV} strokeWidth="2" />
+      <path d="M 696 124 L 700 134 L 704 124 Z" fill={ENV} />
 
       {/* ---------- Shared milestones ---------- */}
       {milestones.map((label, i) => {
@@ -68,9 +72,9 @@ export function TimelineDiagram() {
           <g key={label}>
             {i > 0 && (
               <line
-                x1={x - 10}
+                x1={x}
                 y1="168"
-                x2={x - 10}
+                x2={x}
                 y2="212"
                 stroke="rgba(61,43,31,.28)"
                 strokeWidth="1.5"
@@ -79,13 +83,13 @@ export function TimelineDiagram() {
             {label.split('\n').map((line, li) => (
               <text
                 key={line}
-                x={x + 62}
+                x={x + colWidth / 2}
                 y={186 + li * 15}
                 fill={INK}
                 fontFamily="IBM Plex Mono, monospace"
-                fontSize="10.5"
+                fontSize="10"
                 fontWeight="600"
-                letterSpacing="0.05em"
+                letterSpacing="0.03em"
                 textAnchor="middle"
               >
                 {line.toUpperCase()}
@@ -103,32 +107,32 @@ export function TimelineDiagram() {
         negotiation
       </text>
 
-      <line x1="132" y1="326" x2="700" y2="326" stroke={CBA} strokeWidth="2" />
-      {[212, 364, 516, 668].map((x) => (
+      <line x1="132" y1="326" x2={trackEnd} y2="326" stroke={CBA} strokeWidth="2" />
+      {dividers.map((x) => (
         <line key={x} x1={x} y1="316" x2={x} y2="336" stroke={CBA} strokeWidth="2" />
       ))}
 
       {/* emphasis band over the active negotiation window */}
-      <rect x="364" y="321" width="152" height="10" rx="5" fill={CBA} opacity="0.18" />
+      <rect x="284" y="321" width="112" height="10" rx="5" fill={CBA} opacity="0.18" />
 
-      <text x="228" y="313" fill={CBA} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em">
+      <text x="172" y="313" fill={CBA} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em" textAnchor="middle">
         COALITION-BUILDING
       </text>
-      <text x="382" y="313" fill={CBA} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em">
+      <text x="340" y="313" fill={CBA} fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="600" letterSpacing="0.04em" textAnchor="middle">
         COMMUNITY PRIORITIES
       </text>
-      <text x="228" y="356" fill={CBA} fontFamily="IBM Plex Sans, sans-serif" fontSize="11" fontStyle="italic">
+      <text x="172" y="356" fill={CBA} fontFamily="IBM Plex Sans, sans-serif" fontSize="11" fontStyle="italic" textAnchor="middle">
         (or shift these earlier if possible)
       </text>
 
-      <path d="M 700 326 Q 800 326 800 250" fill="none" stroke={CBA} strokeWidth="2" />
-      <path d="M 796 256 L 800 246 L 804 256 Z" fill={CBA} />
+      <path d="M 620 326 Q 700 326 700 250" fill="none" stroke={CBA} strokeWidth="2" />
+      <path d="M 696 256 L 700 246 L 704 256 Z" fill={CBA} />
 
       {/* ---------- Transition marker ---------- */}
       <line
-        x1="288"
+        x1={dividers[0]}
         y1="70"
-        x2="288"
+        x2={dividers[0]}
         y2="312"
         stroke={MUTED}
         strokeWidth="1.5"
@@ -137,19 +141,19 @@ export function TimelineDiagram() {
 
       {/* ---------- Convergence box ---------- */}
       <rect
-        x="716"
+        x="700"
         y="152"
-        width="168"
+        width="192"
         height="76"
         rx="10"
         fill="#FFFFFF"
         stroke={INK}
         strokeWidth="1.5"
       />
-      <text x="800" y="182" fill={INK} fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" letterSpacing="0.05em" textAnchor="middle">
+      <text x="796" y="182" fill={INK} fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" letterSpacing="0.05em" textAnchor="middle">
         CONSOLIDATED PERMIT
       </text>
-      <text x="800" y="200" fill={INK} fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" letterSpacing="0.05em" textAnchor="middle">
+      <text x="796" y="200" fill={INK} fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" letterSpacing="0.05em" textAnchor="middle">
         / FINAL AGREEMENT
       </text>
     </svg>
